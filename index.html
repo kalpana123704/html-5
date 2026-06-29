@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Listener Example</title>
+</head>
+<body>
+  <h2 id="text">Click the button to change this text</h2>
+  <button id="myButton">Click Me</button>
+
+  <script>
+    // Function Declaration
+    function changeWithDeclaration() {
+      let text = document.getElementById("text");
+      text.textContent = "Changed using Function Declaration!";
+      text.style.color = "blue";
+    }
+
+    // Function Expression (Definition)
+    const changeWithExpression = function() {
+      let text = document.getElementById("text");
+      text.textContent = "Changed using Function Expression!";
+      text.style.color = "green";
+    };
+
+    // Arrow Function
+    const changeWithArrow = () => {
+      let text = document.getElementById("text");
+      text.textContent = "Changed using Arrow Function!";
+      text.style.color = "red";
+    };
+
+    // Attach event listener to button
+    document.addEventListener("DOMContentLoaded", function() {
+      let button = document.getElementById("myButton");
+      let count = 0;
+
+      button.addEventListener("click", function() {
+        if (count === 0) {
+          changeWithDeclaration();
+        } else if (count === 1) {
+          changeWithExpression();
+        } else {
+          changeWithArrow();
+        }
+        count++;
+      });
+    });
+  </script>
+</body>
+</html>
